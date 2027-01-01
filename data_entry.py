@@ -12,7 +12,7 @@ def get_date(prompt,allow_default=False):
             valid_date=datetime.strptime(date_str,date_format)
             return valid_date.strftime(date_format)
         except ValueError:
-            print("enter valid date in dd-mm-yyyy format")
+            print("enter valid date in dd-mm-yy format")
             return get_date(prompt,allow_default)                     #recursive baar baar mangega date 
 
 def get_amount():
@@ -27,7 +27,7 @@ def get_amount():
 
 
 def get_category():
-    category=input("Enter the category 'I' for Income 'E' for Expense")
+    category=input("Enter the category 'I' for Income 'E' for Expense").upper()
 
     if category in CATEGORIES:
         return CATEGORIES[category]
